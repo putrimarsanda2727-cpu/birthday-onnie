@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Oni!</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Trebuchet MS", sans-serif;
+    background: #064b68;
+    color: white;
+    overflow-x: hidden;
+}
+
+.page {
+    display: none;
+    min-height: 100vh;
+    padding: 30px 18px;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background:
+      linear-gradient(rgba(0,35,55,.48), rgba(0,35,55,.65)),
+      url("images/bikini-bottom.jpg") center/cover fixed;
+}
+
+.page.active {
+    display: flex;
+}
+
+h1 {
+    font-size: clamp(30px, 7vw, 55px);
+    margin-bottom: 15px;
+    color: #fff5a8;
+    text-shadow: 3px 4px 0 #087ca4;
+}
+
+h2 {
+    margin-bottom: 18px;
+    color: #fff5a8;
+}
+
+p {
+    line-height: 1.7;
+    max-width: 650px;
+}
+
+button {
+    border: none;
+    border-radius: 30px;
+    padding: 13px 27px;
+    margin: 12px 5px;
+    background: #ffdc55;
+    color: #174b60;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #b78b24;
+    transition: .2s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+}
+
+button:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #b78b24;
+}
+
+.sponge {
+    width: min(230px, 65vw);
+    margin: 10px auto 20px;
+    filter: drop-shadow(0 8px 8px #003344);
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+/* GAME */
+
+.characters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(120px, 180px));
+    gap: 18px;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.character {
+    background: rgba(255,255,255,.9);
+    color: #174b60;
+    border: 4px solid transparent;
+    border-radius: 18px;
+    padding: 12px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.character img {
+    width: 100%;
+    height: 140px;
+    object-fit: contain;
+}
+
+.character.selected {
+    border-color: #ffdc55;
+    background: #fff3a6;
+    transform: scale(1.04);
+}
+
+.character p {
+    font-weight: bold;
+    margin-top: 7px;
+}
+
+/* HADIAH */
+
+.gifts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(130px, 190px));
+    gap: 18px;
+    justify-content: center;
+    margin: 25px 0;
+}
+
+.gift-card {
+    background: rgba(255,255,255,.94);
+    color: #174b60;
+    border-radius: 18px;
+    padding: 12px;
+    cursor: pointer;
+    transition: .25s;
+    box-shadow: 0 6px 15px #002b3c66;
+}
+
+.gift-card:hover {
+    transform: translateY(-7px) rotate(-1deg);
+}
+
+.gift-card img {
+    width: 100%;
+    height: 145px;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+.gift-card h3 {
+    margin-top: 10px;
+}
+
+/* DETAIL HADIAH */
+
+.gift-detail {
+    width: min(90vw, 520px);
+    padding: 22px;
+    border-radius: 22px;
+    background: rgba(255,255,255,.93);
+    color: #174b60;
+    box-shadow: 0 8px 25px #002b3c88;
+}
+
+.gift-detail img {
+    width: 100%;
+    max-height: 330px;
+    object-fit: contain;
+    border-radius: 14px;
+    margin-bottom: 15px;
+}
+
+.gift-detail p {
+    margin: 12px auto;
+}
+
+.floating {
+    animation: float 3s ease-in-out infinite;
+}
+
+audio {
+    width: 100%;
+    margin-top: 12px;
+}
+
+/* ENDING */
+
+.ending-image {
+    width: min(300px, 75vw);
+    max-height: 350px;
+    object-fit: contain;
+    margin: 20px auto;
+    animation: float 3s ease-in-out infinite;
+}
+
+.small-text {
+    font-size: 13px;
+    opacity: .9;
+    margin-top: 12px;
+}
+
+@media (max-width: 420px) {
+    .characters, .gifts {
+        gap: 12px;
+    }
+
+    .character img {
+        height: 115px;
+    }
+
+    .gift-card img {
+        height: 120px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- OPENING -->
+<section id="opening" class="page active">
+    <img class="sponge" src="images/spongebob.png" alt="SpongeBob">
+
+    <h1>HAPPY BIRTHDAY!</h1>
+    <h2>For You, Oni! 🫧</h2>
+
+    <p>
+        Welcome to Bikini Bottom!
+        Hari ini ada sesuatu yang spesial buat kamu.
+        Siap untuk memulai petualangan kecil ini?
+    </p>
+
+    <button onclick="showPage('game')">START ADVENTURE</button>
+    <p class="small-text">A little birthday surprise just for you ♡</p>
+</section>
+
+
+<!-- GAME -->
+<section id="game" class="page">
+    <h1>Choose Your Friends!</h1>
+
+    <p>
+        Sebelum membuka hadiah, pilih semua karakter
+        yang ingin kamu ajak berpetualang!
+    </p>
+
+    <div class="characters">
+
+        <div class="character" onclick="selectCharacter(this)">
+            <img src="images/spongebob.png" alt="SpongeBob">
+            <p>SpongeBob</p>
+        </div>
+
+        <div class="character" onclick="selectCharacter(this)">
+            <img src="images/patrick.png" alt="Patrick">
+            <p>Patrick</p>
+        </div>
+
+        <div class="character" onclick="selectCharacter(this)">
+            <img src="images/squidward.png" alt="Squidward">
+            <p>Squidward</p>
+        </div>
+
+        <div class="character" onclick="selectCharacter(this)">
+            <img src="images/sandy.png" alt="Sandy">
+            <p>Sandy</p>
+        </div>
+
+    </div>
+
+    <p id="game-message">Pilih semua karakter dulu ya!</p>
+
+    <button onclick="finishGame()">LANJUT</button>
+</section>
+
+
+<!-- DAFTAR HADIAH -->
+<section id="gift-list" class="page">
+    <h1>Birthday Gifts!</h1>
+
+    <p>
+        Yeay! Kamu berhasil menyelesaikan petualangan.
+        Sekarang waktunya membuka hadiah satu per satu.
+    </p>
+
+    <div class="gifts">
+
+        <div class="gift-card" onclick="openGift(1)">
+            <img src="images/hadiah1.png" alt="Hadiah 1">
+            <h3>HADIAH 1</h3>
+        </div>
+
+        <div class="gift-card" onclick="openGift(2)">
+            <img src="images/hadiah2.png" alt="Hadiah 2">
+            <h3>HADIAH 2</h3>
+        </div>
+
+        <div class="gift-card" onclick="openGift(3)">
+            <img src="images/hadiah3.png" alt="Hadiah 3">
+            <h3>HADIAH 3</h3>
+        </div>
+
+        <div class="gift-card" onclick="openGift(4)">
+            <img src="images/hadiah4.png" alt="Hadiah 4">
+            <h3>HADIAH 4</h3>
+        </div>
+
+    </div>
+
+    <button onclick="showPage('ending')">FINISH</button>
+</section>
+
+
+<!-- DETAIL HADIAH -->
+<section id="gift-detail" class="page">
+    <h1 id="gift-title">HADIAH</h1>
+
+    <div class="gift-detail">
+        <img id="gift-image" src="" alt="Isi hadiah">
+
+        <p id="gift-message"></p>
+
+        <audio id="gift-audio" controls style="display:none">
+            <source id="audio-source" src="" type="audio/mpeg">
+            Browser kamu tidak mendukung audio.
+        </audio>
+    </div>
+
+    <button onclick="showPage('gift-list')">KEMBALI KE HADIAH</button>
+</section>
+
+
+<!-- ENDING -->
+<section id="ending" class="page">
+    <h1>THANK YOU, ONI!</h1>
+
+    <img
+        class="ending-image"
+        src="images/hadiah4.jpg"
+        alt="A little flower for Oni"
+    >
+
+    <h2>Keep Blooming! 🌷</h2>
+
+    <p>
+        Semoga hari-harimu selalu dipenuhi kebahagiaan,
+        hal-hal baik, dan banyak alasan untuk tersenyum.
+
+        Terima kasih sudah menjadi bagian dari cerita ini.
+        Happy Birthday, Oni!
+    </p>
+
+    <button onclick="showPage('opening')">PLAY AGAIN</button>
+</section>
+
+
+<script>
+
+// PINDAH HALAMAN
+function showPage(pageId) {
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(pageId).classList.add("active");
+
+    // Hentikan audio saat pindah halaman
+    const audio = document.getElementById("gift-audio");
+    audio.pause();
+}
+
+
+// PILIH KARAKTER
+function selectCharacter(element) {
+    element.classList.toggle("selected");
+
+    const selected = document.querySelectorAll(
+        ".character.selected"
+    ).length;
+
+    document.getElementById("game-message").textContent =
+        selected + " dari 4 karakter sudah dipilih!";
+}
+
+
+// SELESAI GAME
+function finishGame() {
+    const selected = document.querySelectorAll(
+        ".character.selected"
+    ).length;
+
+    if (selected < 4) {
+        document.getElementById("game-message").textContent =
+            "Pilih semua 4 karakter dulu ya! ⭐";
+        return;
+    }
+
+    showPage("gift-list");
+}
+
+
+// DATA HADIAH
+const giftData = {
+    1: {
+        image: "images/hadiah1.png",
+        audio: "vn-aku.mp3",
+        message: "A little surprise for you! Semoga kamu suka hadiah pertama ini ♡"
+    },
+
+    2: {
+        image: "images/hadiah2.png",
+        audio: "vn-mela.mp3",
+        message: "Another little surprise! Semoga bisa bikin hari kamu lebih menyenangkan ♡"
+    },
+
+    3: {
+        image: "images/hadiah3.png",
+        audio: "vn-iky.mp3",
+        message: "One more gift for you! Jangan lupa dengerin pesan kecilnya ya ♡"
+    },
+
+    4: {
+        image: "images/hadiah4.jpg",
+        audio: null,
+        message: "A little flower for you, Oni. Keep blooming! 🌷"
+    }
+};
+
+
+// BUKA HADIAH
+function openGift(number) {
+    const gift = giftData[number];
+
+    document.getElementById("gift-title").textContent =
+        "HADIAH " + number;
+
+    const giftImage = document.getElementById("gift-image");
+
+    giftImage.src = gift.image;
+    giftImage.classList.toggle("floating", number === 4);
+
+    document.getElementById("gift-message").textContent =
+        gift.message;
+
+    const audio = document.getElementById("gift-audio");
+    const audioSource = document.getElementById("audio-source");
+
+    if (gift.audio) {
+        audioSource.src = gift.audio;
+        audio.style.display = "block";
+        audio.load();
+    } else {
+        audio.pause();
+        audioSource.src = "";
+        audio.style.display = "none";
+    }
+
+    showPage("gift-detail");
+}
+
+
+// SAAT HALAMAN DIBUKA, POSISI MULAI DARI ATAS
+window.addEventListener("load", function() {
+    window.scrollTo(0, 0);
+});
+
+</script>
+
+</body>
+</html>
